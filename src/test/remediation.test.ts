@@ -26,18 +26,18 @@ describe("Phase 2 Remediation & Policy Regression Invariants", () => {
     }
   });
 
-  it("ads.txt must match live domain verification publisher ID pub-7316477328258550", () => {
+  it("ads.txt must match live domain verification publisher ID pub-1815096689563523", () => {
     const adsFile = path.resolve(__dirname, "../../public/ads.txt");
     expect(fs.existsSync(adsFile)).toBe(true);
     const content = fs.readFileSync(adsFile, "utf8");
-    expect(content).toContain("pub-7316477328258550");
+    expect(content).toContain("pub-1815096689563523");
     expect(content).not.toContain("pub-3506447122776682");
   });
 
   it("index.html must have aligned AdSense verification meta tag", () => {
     const indexFile = path.resolve(__dirname, "../../index.html");
     const content = fs.readFileSync(indexFile, "utf8");
-    expect(content).toContain('content="ca-pub-7316477328258550"');
+    expect(content).toContain('content="ca-pub-1815096689563523"');
     expect(content).not.toContain('content="ca-pub-3506447122776682"');
   });
 
